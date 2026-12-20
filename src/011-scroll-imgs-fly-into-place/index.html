@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Images Fly Into Place on Scroll</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    body {
+      --white: #fcfaf2;
+      --black: #191e1b;
+      --green: #45745a;
+
+      margin: 0;
+      background: var(--white);
+      color: var(--black);
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    ::selection {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .section {
+      display: grid;
+      place-items: center;
+      height: 100dvh;
+      padding: 0 20px;
+      text-align: center;
+    }
+
+    .section-one {
+      position: relative;
+      background-image: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('https://i.imgur.com/Kmz0HMs.jpeg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+
+      .wave {
+        position: absolute;
+        inset: auto 0 0;
+        display: block;
+        width: 100%;
+        height: 50px;
+        fill: var(--white);
+      }
+
+      h1 {
+        position: relative;
+        max-width: 1280px;
+        margin: 0 auto;
+        font-size: min(5.25vw, 90px);
+        line-height: 1.35;
+        color: var(--white);
+        text-shadow: 0 0 8px rgba(255, 60, 60, 0);
+        text-wrap: balance;
+        text-box-edge: cap alphabetic;
+        text-box-trim: trim-both;
+      }
+
+      .slot {
+        display: inline-block;
+        vertical-align: middle;
+        width: 1em;
+        height: 1em;
+        margin: -0.03em 0.2em 0;
+      }
+    }
+
+    .section-two {
+      h2 {
+        margin: 0 0 16px;
+        font-size: clamp(32px, 4vw, 69px);
+      }
+
+      p {
+        margin: 0 0 48px;
+        font-size: 20px;
+        color: color-mix(in oklch, var(--black), transparent 50%);
+        text-wrap: balance;
+      }
+
+      .grid {
+        max-width: 1440px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 15px;
+      }
+
+      .cell {
+        aspect-ratio: 1;
+      }
+
+      .cell img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 15px;
+        object-fit: cover;
+      }
+    }
+
+    .section-three {
+      height: 50dvh;
+
+      small {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        &::after,
+        &::before {
+          content: '';
+          width: 75px;
+          height: 1px;
+          background-color: color-mix(var(--black), transparent 80%);
+        }
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section class="section section-one">
+    <h1>Nallamala is <span class="slot"></span> the wild where predators hunt,
+      <span class="slot"></span> roam and <span class="slot"></span> rule their territory
+      <span class="slot"></span> right across <span class="slot"></span> the plains.
+    </h1>
+
+    <svg class="wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+      <path
+        d="M0,30 C80,4 160,4 240,30 C320,56 400,56 480,30 C560,4 640,4 720,30 C800,56 880,56 960,30 C1040,4 1120,4 1200,30 C1280,56 1360,56 1440,30 L1440,60 L0,60 Z" />
+    </svg>
+  </section>
+
+  <section class="section section-two">
+    <div>
+      <h2>The Apex Five</h2>
+      <p>Tiger, wolf, lion, bear and leopard, each ruling its own territory.</p>
+
+      <div class="grid">
+        <div class="cell">
+          <img
+            src="https://images.unsplash.com/photo-1615963244664-5b845b2025ee?q=80&w=1364&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Tiger">
+        </div>
+        <div class="cell">
+          <img
+            src="https://images.unsplash.com/photo-1667938318975-823e395d74d5?q=80&w=1267&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Wolf">
+        </div>
+        <div class="cell">
+          <img
+            src="https://images.unsplash.com/photo-1618641662184-bafefb91a542?q=80&w=1365&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Lion">
+        </div>
+        <div class="cell">
+          <img
+            src="https://images.unsplash.com/photo-1783868107116-fc358afb32ce?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Bear">
+        </div>
+        <div class="cell">
+          <img
+            src="https://plus.unsplash.com/premium_photo-1730233719882-890f7043eb9e?q=80&w=1287&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+            alt="Leopard">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section section-three">
+    <small>END</small>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const lenis = new Lenis();
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    gsap.from('.cell img', {
+      opacity: 0,
+      duration: 0.5,
+      stagger: 0.15,
+      delay: 0.5,
+    })
+
+    const slots = document.querySelectorAll(".slot");
+    const cells = document.querySelectorAll(".cell");
+
+    cells.forEach((cell, index) => {
+      const slot = slots[index];
+      const img = cell.querySelector("img");
+
+      const fly = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.section-two',
+          start: "top bottom",
+          end: "bottom bottom",
+          scrub: true,
+          invalidateOnRefresh: true,
+        }
+      })
+
+      fly.from(img, {
+        x: () => slot.getBoundingClientRect().left - cell.getBoundingClientRect().left,
+        y: () => slot.getBoundingClientRect().top - cell.getBoundingClientRect().top,
+        scale: () => slot.offsetWidth / cell.offsetWidth,
+        duration: 1,
+        ease: "power2.inOut",
+        transformOrigin: "top left",
+      }, index * 0.15)
+
+      fly.to(img, {
+        rotate: index % 2 === 0 ? 12 : -12,
+        duration: 0.5,
+        yoyo: true,
+        repeat: 1,
+        ease: "sine.inOut",
+      }, index * 0.15)
+    })
+  </script>
+</body>
+
+</html>
